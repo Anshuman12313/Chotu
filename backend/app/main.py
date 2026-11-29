@@ -1,21 +1,12 @@
 from fastapi import FastAPI
-from sqlalchemy import text
-from app.database import engine
-app=FastAPI(
-    title="Chotu",
-    description="voic first shop management backend",
-    version="0.1"
-)
-@app.get("/home")
-def home():
-    return{
-        "message":"chotu backend is running"
-    }
+from app.api.v1.auth import router as auth_router
+app=FastAPI(title="Chotu API")
 
-@app.get("/db_test")
-def db_test():
-    with engine.connect() as connection:
-        result=connection.execute(text("SELECT 1"))
-        return {
-            "database":result.scalar()
-        }
+app.include_router(
+    router=auth_router,
+    prefix="/api/v1"
+)
+
+@app.get("/")
+def home():
+    return {"message":"Chotu API is running"}

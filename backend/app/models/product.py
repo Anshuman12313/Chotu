@@ -1,5 +1,6 @@
 import uuid
 #the abobve uuid is python module
+#this model will store detail about the product 
 from decimal import Decimal
 from datetime import datetime,timezone as dt_timezone
 
@@ -98,4 +99,10 @@ class Product(Base):
         default=lambda:datetime.now(dt_timezone.utc),
         onupdate=lambda:datetime.now(dt_timezone.utc),
         nullable=False
+    )
+    low_stock_threshold: Mapped[int] = mapped_column(
+    Integer,
+    nullable=False,
+    default=10,
+    server_default="10",
     )

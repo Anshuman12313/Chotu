@@ -97,8 +97,7 @@ def create_stock_movement(
         )
 
         db.add(movement)
-        db.commit()
-        db.refresh(movement)
+        db.flush
 
         return movement
 

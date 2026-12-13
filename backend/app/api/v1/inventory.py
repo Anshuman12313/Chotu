@@ -1,7 +1,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, status,Query
+from fastapi import APIRouter, Depends, status,Query,HTTPException
 from sqlalchemy.orm import Session
 
 from app.database.session import get_db
@@ -32,11 +32,21 @@ def add_stock_movement(
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):
-    return create_stock_movement(
-        db=db,
-        movement_data=movement_data,
-        current_user=current_user,
-    )
+    try:
+        movement = create_stock_movement(
+            db=db,
+            movement_data=movement_data,
+            current_user=current_user,
+        )
+
+        db.commit()
+        db.refresh(movement)
+
+        return movement
+
+    except Exception:
+        db.rollback()
+        raise
 
 
 @router.get(
@@ -64,10 +74,6 @@ def get_low_stock(
     return get_low_stock_products(db, current_user)
 
 
-@router.get(
-    "/history/{product_id}",
-    response_model=list[StockMovementResponse]
-)
 @router.get(
     "/history/{product_id}",
     response_model=list[StockMovementResponse]

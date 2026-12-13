@@ -29,6 +29,7 @@ class Product(Base):
         CheckConstraint("stock_quantity>=0",name="ck_product_stock"),
         CheckConstraint("low_stock_threshold>=0",name="ck_product_threshold"),
         CheckConstraint("gst_rate>=0 AND gst_rate <=100",name="ck_product_gst"),
+        CheckConstraint("selling_price>=0",name="ck_product_selling_price")
         # there is names above because when error occur due to constraints you can easily identify of error is from here
     )
 
@@ -100,9 +101,4 @@ class Product(Base):
         onupdate=lambda:datetime.now(dt_timezone.utc),
         nullable=False
     )
-    low_stock_threshold: Mapped[int] = mapped_column(
-    Integer,
-    nullable=False,
-    default=10,
-    server_default="10",
-    )
+

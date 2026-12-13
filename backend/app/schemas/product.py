@@ -37,6 +37,7 @@ class ProductUpdate(BaseModel):
 
     stock_quantity: Decimal | None = Field(default=None, ge=0, max_digits=12, decimal_places=3)
     low_stock_threshold: Decimal | None = Field(default=None, ge=0, max_digits=12, decimal_places=3)
+    is_active: bool | None = None
 
     gst_rate: Decimal | None = Field(default=None, ge=0, le=100, max_digits=5, decimal_places=2)
 
